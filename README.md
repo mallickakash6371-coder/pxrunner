@@ -2,9 +2,9 @@
 
 A 3D browser game built with Three.js. Pick a character, dodge obstacles and collect coins across Temple, Jungle, Snow and Lava.
 
-[Play PX Runner](https://pxrunner.netlify.app/)
+[Play PX Runner](https://azitt90-pxrunner.vercel.app/)
 
-[![PX Runner screenshot](preview.jpg)](https://pxrunner.netlify.app/)
+[![PX Runner screenshot](preview.jpg)](https://azitt90-pxrunner.vercel.app/)
 
 ## Run locally
 
