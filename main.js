@@ -1125,7 +1125,7 @@ async function updateLeaderboard(name, score){
 
   // 2. Update global Supabase leaderboard
   try {
-    const checkRes = await fetch(`${SUPABASE_URL}/rest/v1/leaderboard?name=eq.${name}&select=score`, {
+    const checkRes = await fetch(`${SUPABASE_URL}/rest/v1/leaderboard?name=eq.${encodeURIComponent(name)}&select=score`, {
       headers: {
         'apikey': SUPABASE_KEY,
         'Authorization': `Bearer ${SUPABASE_KEY}`
@@ -1137,7 +1137,7 @@ async function updateLeaderboard(name, score){
         const oldScore = records[0].score;
         if (score > oldScore) {
           // Update the score if it is higher than before
-          await fetch(`${SUPABASE_URL}/rest/v1/leaderboard?name=eq.${name}`, {
+          await fetch(`${SUPABASE_URL}/rest/v1/leaderboard?name=eq.${encodeURIComponent(name)}`, {
             method: 'PATCH',
             headers: {
               'apikey': SUPABASE_KEY,
@@ -1194,7 +1194,9 @@ async function renderLeaderboard(){
     const rDiv = document.createElement('div');
     rDiv.className = 'leaderboard-row';
     let rankClass = 'rank-' + (index + 1);
-    rDiv.innerHTML = `<div class="leaderboard-rank ${rankClass}">#${index + 1}</div><div class="leaderboard-name">${row.name}</div><div class="leaderboard-score">${row.score}</div>`;
+    rDiv.innerHTML = `<div class="leaderboard-rank ${rankClass}">#${index + 1}</div><div class="leaderboard-name"></div><div class="leaderboard-score"></div>`;
+    rDiv.querySelector(".leaderboard-name").textContent = String(row.name);
+    rDiv.querySelector(".leaderboard-score").textContent = String(row.score);
     listEl.appendChild(rDiv);
   });
 }
